@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Subly</title>
+  <meta name="description" content="Subly is a privacy-first iOS subscription tracker. No bank linking, no Plaid, no account.">
+  <link rel="canonical" href="https://moasq.github.io/subly-legal/about.html">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: hsl(0 0% 100%); --fg: hsl(0 0% 3.9%); --muted: hsl(0 0% 45.1%);
+      --card: hsl(0 0% 100%); --border: hsl(0 0% 89.8%); --accent: hsl(0 0% 9%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: hsl(0 0% 3.9%); --fg: hsl(0 0% 98%); --muted: hsl(0 0% 63.9%);
+              --card: hsl(0 0% 7%); --border: hsl(0 0% 14.9%); --accent: hsl(0 0% 98%); }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg); color: var(--fg); line-height: 1.6;
+    }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 48px 24px 96px; }
+    .back { display: inline-block; margin-bottom: 24px; font-size: 14px; color: var(--muted); text-decoration: none; }
+    h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px; }
+    h2 { font-size: 20px; font-weight: 700; margin: 36px 0 12px; }
+    p, li { font-size: 15px; }
+    p, ul { margin: 0 0 16px; }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .feature { padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
+    .feature h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
+    .feature p { margin: 0; color: var(--muted); }
+    a { color: var(--accent); }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/subly-legal/">← Subly</a>
+    <h1>About Subly</h1>
+
+    <p>Subly is a subscription tracker for iOS. It helps you see every recurring charge you have, how much they total per month, and when each one renews — so nothing surprises you.</p>
+
+    <h2>What makes Subly different</h2>
+    <p>Every other subscription tracker we tested asks for your bank credentials through Plaid. That's the first scary step that stops most people from finishing setup. Subly's wedge is the opposite:</p>
+
+    <div class="feature">
+      <h3>No Plaid</h3>
+      <p>We don't connect to your bank. Ever. There is no "Link account" button anywhere in the app.</p>
+    </div>
+    <div class="feature">
+      <h3>No bank password</h3>
+      <p>We don't ask for your online-banking credentials. Not encrypted. Not via OAuth. Not at all.</p>
+    </div>
+    <div class="feature">
+      <h3>No account on our side</h3>
+      <p>Subly has no sign-up. There is nothing to forget the password to. Your data lives on your iPhone and (optionally) in your private iCloud container — we don't have a copy.</p>
+    </div>
+
+    <h2>How we still find your subscriptions</h2>
+    <p>Three input rails, none of which require bank linking:</p>
+    <ul>
+      <li><strong>Apple subscriptions auto-detect.</strong> StoreKit reads anything you subscribed to through the App Store and pre-fills it for you on first launch.</li>
+      <li><strong>Bank-statement scan.</strong> You take one screenshot or upload one PDF of your statement. Our backend reads it once via an LLM and returns the recurring charges. The image is not stored.</li>
+      <li><strong>Manual or voice entry.</strong> Type a service name and we look up the brand artwork from the App Store. Or just say "Spotify family for nine ninety-nine a month, renews next Tuesday" and we'll fill the fields.</li>
+    </ul>
+
+    <h2>What Pro unlocks</h2>
+    <ul>
+      <li>Unlimited subscriptions on the home list (free is capped at 5).</li>
+      <li>Bank-statement OCR (otherwise read-only).</li>
+      <li>Voice add (otherwise read-only).</li>
+      <li>Per-subscription reminder offsets, multiple currencies, and the live FX-converted home total.</li>
+    </ul>
+    <p>Apple processes the upgrade. You can cancel anytime in iOS Settings → your name → Subscriptions.</p>
+
+    <h2>Honest things we don't do</h2>
+    <ul>
+      <li>We don't cancel subscriptions for you. The competitor that markets "we'll cancel anything for $5/month" is, in our experience, lying about success rates. Subly tells you exactly where to cancel each subscription with a deep link, and it's faster than waiting on a "negotiation" email thread.</li>
+      <li>We don't run analytics SDKs. There is no Firebase, no Mixpanel, no Amplitude.</li>
+      <li>We don't show ads.</li>
+      <li>We don't sell aggregate or anonymised data. Even the anonymised version of your subscription list never leaves your device.</li>
+    </ul>
+
+    <h2>Get in touch</h2>
+    <p>Built by Mohammed Alquraini in Riyadh, Saudi Arabia. Reach out: <a href="mailto:hello@subly.app">hello@subly.app</a>.</p>
+
+    <footer>
+      <p>© 2026 Subly · <a href="/subly-legal/">Home</a> · <a href="/subly-legal/privacy.html">Privacy</a> · <a href="/subly-legal/terms.html">Terms</a></p>
+    </footer>
+  </div>
+</body>
+</html>

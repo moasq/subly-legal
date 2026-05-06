@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subly · Subscription Tracker</title>
+  <meta name="description" content="Subly — a privacy-first iOS subscription tracker. No bank linking. No Plaid. Your data stays on your device.">
+  <link rel="canonical" href="https://moasq.github.io/subly-legal/">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: hsl(0 0% 100%);
+      --fg: hsl(0 0% 3.9%);
+      --muted: hsl(0 0% 45.1%);
+      --card: hsl(0 0% 100%);
+      --border: hsl(0 0% 89.8%);
+      --primary: hsl(0 0% 9%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: hsl(0 0% 3.9%);
+        --fg: hsl(0 0% 98%);
+        --muted: hsl(0 0% 63.9%);
+        --card: hsl(0 0% 7%);
+        --border: hsl(0 0% 14.9%);
+        --primary: hsl(0 0% 98%);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 64px 24px 96px; }
+    header { text-align: center; margin-bottom: 48px; }
+    h1 {
+      font-size: 36px; font-weight: 800; letter-spacing: -0.02em;
+      margin: 0 0 12px; color: var(--fg);
+    }
+    .tagline { font-size: 18px; color: var(--muted); margin: 0 0 8px; font-weight: 500; }
+    .promise { font-size: 14px; color: var(--muted); }
+    nav { display: grid; gap: 12px; margin-top: 40px; }
+    nav a {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 20px; text-decoration: none;
+      background: var(--card); color: var(--fg);
+      border: 1px solid var(--border); border-radius: 12px;
+      font-weight: 600; font-size: 16px;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    nav a:hover { border-color: var(--primary); }
+    nav a:active { transform: scale(0.99); }
+    nav a span:last-child { color: var(--muted); font-weight: 400; }
+    section { margin-top: 48px; }
+    section h2 { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
+    section p { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+    footer {
+      margin-top: 64px; padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center; color: var(--muted); font-size: 13px;
+    }
+    footer a { color: var(--muted); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Subly</h1>
+      <p class="tagline">Subscription tracker · without bank linking</p>
+      <p class="promise">No Plaid. No bank password. Your data stays on your iPhone.</p>
+    </header>
+
+    <nav>
+      <a href="/subly-legal/about.html"><span>About Subly</span><span>→</span></a>
+      <a href="/subly-legal/privacy.html"><span>Privacy Policy</span><span>→</span></a>
+      <a href="/subly-legal/terms.html"><span>Terms of Service</span><span>→</span></a>
+      <a href="/subly-legal/support.html"><span>Support</span><span>→</span></a>
+    </nav>
+
+    <section>
+      <h2>How Subly works</h2>
+      <p>Three input rails. None of them touch your bank password.</p>
+      <p><strong>Apple subscriptions</strong> — auto-detected via StoreKit. Anything you bought through the App Store shows up automatically.</p>
+      <p><strong>Bank-statement scan</strong> — snap or upload one statement. Subly reads it once, finds the recurring charges, and discards the file. The image never leaves your device after the read.</p>
+      <p><strong>Manual or voice</strong> — type or say a name and price. We look up the brand artwork from the App Store catalog so every row carries a real icon.</p>
+    </section>
+
+    <footer>
+      <p>© 2026 Subly. <a href="https://github.com/moasq/subly-app">Source on GitHub</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · Subly</title>
+  <meta name="description" content="Subly Privacy Policy. We don't link to your bank, we don't sell your data, and most of what Subly knows about you stays on your iPhone.">
+  <link rel="canonical" href="https://moasq.github.io/subly-legal/privacy.html">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: hsl(0 0% 100%); --fg: hsl(0 0% 3.9%); --muted: hsl(0 0% 45.1%);
+      --card: hsl(0 0% 100%); --border: hsl(0 0% 89.8%); --accent: hsl(0 0% 9%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: hsl(0 0% 3.9%); --fg: hsl(0 0% 98%); --muted: hsl(0 0% 63.9%);
+              --card: hsl(0 0% 7%); --border: hsl(0 0% 14.9%); --accent: hsl(0 0% 98%); }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg); color: var(--fg); line-height: 1.6;
+    }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 48px 24px 96px; }
+    .back { display: inline-block; margin-bottom: 24px; font-size: 14px; color: var(--muted); text-decoration: none; }
+    h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .updated { color: var(--muted); font-size: 13px; margin: 0 0 32px; }
+    h2 { font-size: 20px; font-weight: 700; margin: 36px 0 12px; }
+    h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+    p, li { color: var(--fg); font-size: 15px; }
+    p, ul { margin: 0 0 16px; }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .callout {
+      padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--card); margin: 16px 0 24px;
+    }
+    .callout strong { color: var(--accent); }
+    a { color: var(--accent); }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/subly-legal/">← Subly</a>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 6 May 2026 · Effective: 6 May 2026</p>
+
+    <div class="callout">
+      <p><strong>The short version.</strong> Subly tracks subscriptions on your iPhone. We do not connect to your bank. We do not sell or share your subscription list with anyone. The list lives in SwiftData on your device and (if you opt in) in your private iCloud container. We don't have a copy.</p>
+    </div>
+
+    <h2>1. Who we are</h2>
+    <p>Subly is operated by Mohammed Alquraini ("we", "us"). You can reach us at <a href="mailto:hello@subly.app">hello@subly.app</a>.</p>
+
+    <h2>2. Data Subly handles, and where it lives</h2>
+
+    <h3>2.1 On-device only</h3>
+    <ul>
+      <li><strong>Your subscription list</strong> — names, amounts, currencies, billing cycles, renewal dates, categories, notes, icons. Stored in <strong>SwiftData</strong> on your iPhone. If you have iCloud signed in for this device, SwiftData syncs the list to your <strong>private iCloud container</strong>. Apple is the data controller for that container; we never see it.</li>
+      <li><strong>App preferences</strong> — preferred display currency, language, default reminder offset. Stored in <code>UserDefaults</code> on the device.</li>
+      <li><strong>Apple-managed subscription detection</strong> — when StoreKit identifies a subscription you bought via the App Store, Subly reads it locally to add it to your list. The read happens entirely on-device.</li>
+    </ul>
+
+    <h3>2.2 Sent to our backend, then discarded</h3>
+    <p>Three features call <code>api.subly.apflowhq.com</code>:</p>
+    <ul>
+      <li><strong>Voice parsing.</strong> When you record a sentence about a subscription, the audio is transcribed locally on your iPhone via Apple's Speech framework. The resulting text — not the audio — is sent to our backend, parsed by an LLM, and a structured candidate is returned. We do not log the transcript or the parsed result.</li>
+      <li><strong>Bank-statement OCR.</strong> When you scan a bank statement, the image is uploaded to our backend, read once by an LLM to extract recurring charges, and the response is returned. The image is <strong>not stored</strong> server-side. The response (a list of merchant + amount + frequency tuples) is also not stored.</li>
+      <li><strong>FX rates.</strong> The app fetches a public exchange-rate snapshot (~166 currencies, sourced from open.er-api.com via our cache) so it can convert subscription amounts into your preferred display currency. The fetch is a plain GET; we don't transmit your subscription list to compute the rates.</li>
+    </ul>
+    <p>Backend logs are restricted to anonymous request metadata (timestamp, status code, latency, anonymous device ID) for ~30 days for abuse and reliability monitoring. Subscription data and bank-statement images are not in logs.</p>
+
+    <h3>2.3 Third-party services</h3>
+    <ul>
+      <li><strong>RevenueCat</strong> manages Pro entitlements. They receive an anonymous device identifier and the StoreKit transaction record so the in-app upgrade can be verified. They do not receive your subscription list.</li>
+      <li><strong>Apple App Store / iCloud</strong> are governed by Apple's privacy policy.</li>
+      <li><strong>iTunes Search API</strong> is queried (anonymously) when you type a service name, to fetch the official icon. The query carries the service name you typed; no other data.</li>
+      <li><strong>App Attest</strong> is used at app launch to confirm the request is coming from a real Subly install (not a bot). Apple manages this; we receive only the attestation result, not any device identifiers.</li>
+    </ul>
+
+    <h2>3. Data Subly does NOT collect</h2>
+    <ul>
+      <li>We do not collect your bank credentials. Subly has no Plaid integration. There is no "Connect bank" feature anywhere in the app.</li>
+      <li>We do not collect your name, email address, phone number, postal address, or other personal identifiers. Subly has no account system.</li>
+      <li>We do not embed third-party analytics SDKs. There is no Firebase Analytics, no Google Analytics, no Mixpanel, no Amplitude.</li>
+      <li>We do not run advertising SDKs. Subly does not show ads.</li>
+      <li>We do not access your contacts, photos library (beyond a single photo you explicitly pick for the bank-statement scan), location, microphone (beyond a single recording you explicitly start), or health data.</li>
+    </ul>
+
+    <h2>4. Children</h2>
+    <p>Subly is rated 4+ in the App Store and is not directed at children under 13. We do not knowingly collect data from children. If you believe a child has used Subly to upload a bank statement, contact us and we will confirm the image was discarded post-OCR (the design guarantees it).</p>
+
+    <h2>5. Your rights</h2>
+    <ul>
+      <li><strong>Access + portability.</strong> Settings → Export as JSON gives you a complete, machine-readable copy of every subscription on your device.</li>
+      <li><strong>Deletion.</strong> Long-press a subscription and pick Delete to remove it. To wipe the entire list at once, delete and reinstall the app — SwiftData clears with the bundle. iCloud copies clear via iOS Settings → Apple ID → iCloud → Manage Storage → Subly.</li>
+      <li><strong>Opt-out of cloud sync.</strong> iOS Settings → Apple ID → iCloud → Subly → off. The local list stays; the cloud copy is removed.</li>
+      <li><strong>EU / UK GDPR + California CCPA.</strong> Because we don't have a copy of your subscription list, there is nothing for us to disclose, correct, or erase server-side. To exercise rights against Apple's iCloud copy, see Apple's data-rights portal.</li>
+    </ul>
+
+    <h2>6. Security</h2>
+    <p>The local SwiftData store inherits iOS file-system encryption (Data Protection Class C — accessible while unlocked or first-unlock). The iCloud copy is end-to-end encrypted by Apple. Our backend uses TLS 1.3, runs on Hetzner infrastructure in Frankfurt, and exposes only the three endpoints described in §2.2.</p>
+
+    <h2>7. International transfers</h2>
+    <p>If you are in the EU/UK and use the OCR or voice-parsing features, the request is processed by our backend in Frankfurt (EU). If you are outside the EU, your request still hits the same Frankfurt backend — we do not run regional pop-ups.</p>
+
+    <h2>8. Changes</h2>
+    <p>We will revise this policy if Subly's data handling changes. The "Last updated" date above will move; material changes will be highlighted via a banner inside the app. Changes do not retroactively claim any data that wasn't covered before.</p>
+
+    <h2>9. Contact</h2>
+    <p>Questions, deletion requests, or bug reports about this policy: <a href="mailto:hello@subly.app">hello@subly.app</a>.</p>
+
+    <footer>
+      <p>© 2026 Subly · <a href="/subly-legal/">Home</a> · <a href="/subly-legal/terms.html">Terms</a></p>
+    </footer>
+  </div>
+</body>
+</html>

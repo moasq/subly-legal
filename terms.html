@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service · Subly</title>
+  <link rel="canonical" href="https://moasq.github.io/subly-legal/terms.html">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: hsl(0 0% 100%); --fg: hsl(0 0% 3.9%); --muted: hsl(0 0% 45.1%);
+      --card: hsl(0 0% 100%); --border: hsl(0 0% 89.8%); --accent: hsl(0 0% 9%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: hsl(0 0% 3.9%); --fg: hsl(0 0% 98%); --muted: hsl(0 0% 63.9%);
+              --card: hsl(0 0% 7%); --border: hsl(0 0% 14.9%); --accent: hsl(0 0% 98%); }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg); color: var(--fg); line-height: 1.6;
+    }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 48px 24px 96px; }
+    .back { display: inline-block; margin-bottom: 24px; font-size: 14px; color: var(--muted); text-decoration: none; }
+    h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .updated { color: var(--muted); font-size: 13px; margin: 0 0 32px; }
+    h2 { font-size: 20px; font-weight: 700; margin: 36px 0 12px; }
+    p, li { color: var(--fg); font-size: 15px; }
+    p, ul { margin: 0 0 16px; }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .callout { padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); margin: 16px 0 24px; }
+    a { color: var(--accent); }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/subly-legal/">← Subly</a>
+    <h1>Terms of Service</h1>
+    <p class="updated">Last updated: 6 May 2026 · Effective: 6 May 2026</p>
+
+    <div class="callout">
+      <p>By installing or using Subly, you agree to these terms. If you do not agree, delete the app and don't use it. Apple's standard <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">EULA</a> for App Store apps also applies, except where these terms expressly modify it.</p>
+    </div>
+
+    <h2>1. What Subly does (and does not do)</h2>
+    <p>Subly is a personal-use iOS application that helps you track recurring subscriptions you tell it about. Subly:</p>
+    <ul>
+      <li>Reads your Apple-managed subscriptions via StoreKit when you grant permission, and adds them to your list automatically.</li>
+      <li>Performs a one-time read of any bank statement you choose to scan, returning the recurring charges it identifies.</li>
+      <li>Lets you enter subscriptions manually or by voice.</li>
+      <li>Sends you local notifications before subscriptions renew, if you enable them.</li>
+    </ul>
+    <p>Subly does NOT:</p>
+    <ul>
+      <li>Cancel subscriptions on your behalf. The "How to cancel" links inside the app deep-link to the relevant settings page in Apple's iOS Settings or to the merchant's website. You — and only you — close the subscription with the merchant.</li>
+      <li>Connect to your bank. Subly does not integrate with Plaid, Yodlee, or any bank-aggregation service.</li>
+      <li>Negotiate refunds, dispute charges, or contact merchants on your behalf.</li>
+      <li>Provide financial, tax, or legal advice. The numbers Subly displays are reminders, not authoritative records of what you actually paid.</li>
+    </ul>
+
+    <h2>2. Account & data</h2>
+    <p>Subly has no account system. There is nothing to log in to. Your subscription list lives on your device and (optionally) in your private iCloud container. See the <a href="/subly-legal/privacy.html">Privacy Policy</a> for details.</p>
+
+    <h2>3. Subscriptions, billing, and renewal</h2>
+    <p>Subly Pro is offered through the Apple App Store as an in-app purchase. Pricing is shown in your local currency at the point of purchase. The current tiers are:</p>
+    <ul>
+      <li><strong>Yearly</strong> — auto-renewing annual subscription with a free introductory trial.</li>
+      <li><strong>Lifetime</strong> — one-time purchase, no renewal.</li>
+    </ul>
+    <p>Apple processes payment, manages renewal, and applies refunds. To cancel, manage, or request a refund: iOS Settings → your name → Subscriptions → Subly. Apple's refund policy applies; we cannot issue refunds outside Apple's flow.</p>
+    <p>If you cancel before the trial ends, you will not be charged. If you cancel after, the remaining paid period stays usable until it expires; no pro-rated refund is automatic. Renewal occurs ~24 hours before each period ends unless you cancel.</p>
+
+    <h2>4. Acceptable use</h2>
+    <p>You agree not to:</p>
+    <ul>
+      <li>Reverse-engineer, decompile, or extract source from the binary, except as permitted by applicable law.</li>
+      <li>Upload bank statements, screenshots, or audio recordings that you do not own or do not have permission to scan.</li>
+      <li>Submit content that is illegal, defamatory, or violates a third party's intellectual property.</li>
+      <li>Probe, scan, or attempt to disrupt the Subly backend (<code>api.subly.apflowhq.com</code>). Reasonable rate limits and abuse protections are enforced; circumventing them is a breach of these terms.</li>
+      <li>Use Subly to track subscriptions on someone else's behalf without their consent.</li>
+    </ul>
+
+    <h2>5. Intellectual property</h2>
+    <p>Subly, the Subly icon, the "no Plaid, no bank password" tagline, and all UI copy are © 2026 Mohammed Alquraini. Subscription data you enter remains yours. The brand artwork displayed alongside service names is sourced from the Apple iTunes Search API and remains the property of the respective service operators.</p>
+
+    <h2>6. Warranty disclaimer</h2>
+    <p>Subly is provided "as is" and "as available", without warranty of any kind. The OCR results, voice parsing, and any monthly-equivalent calculations may be incorrect. Always cross-check against your actual statement before making financial decisions.</p>
+
+    <h2>7. Limitation of liability</h2>
+    <p>To the maximum extent permitted by law, Subly's total liability for any claim arising out of or relating to these terms or your use of the app is limited to the amount you paid for Subly in the 12 months preceding the claim. We are not liable for indirect, consequential, special, incidental, or punitive damages, including lost savings caused by a missed renewal reminder.</p>
+    <p>Some jurisdictions do not allow the exclusion of certain warranties or the limitation of liability for incidental damages — the exclusions above apply only to the maximum extent allowed in your jurisdiction.</p>
+
+    <h2>8. Changes to these terms</h2>
+    <p>We may revise these terms from time to time. The "Last updated" date will move accordingly. Continued use of Subly after a revision takes effect constitutes acceptance of the updated terms. We will surface material changes via an in-app banner or at the next time you open the app.</p>
+
+    <h2>9. Termination</h2>
+    <p>You may terminate by deleting the app and (if applicable) cancelling your Apple subscription per §3. We may discontinue Subly itself, or restrict your access if you breach §4 (Acceptable use). Termination does not refund a paid period; refer to Apple's refund policy.</p>
+
+    <h2>10. Governing law</h2>
+    <p>These terms are governed by the laws of Saudi Arabia, excluding its conflict-of-laws rules. Any dispute must be brought in the courts of Riyadh, Saudi Arabia, except where mandatory consumer-protection law in your country provides for a different forum.</p>
+
+    <h2>11. Contact</h2>
+    <p><a href="mailto:hello@subly.app">hello@subly.app</a></p>
+
+    <footer>
+      <p>© 2026 Subly · <a href="/subly-legal/">Home</a> · <a href="/subly-legal/privacy.html">Privacy</a></p>
+    </footer>
+  </div>
+</body>
+</html>

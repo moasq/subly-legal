@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · Subly</title>
+  <link rel="canonical" href="https://moasq.github.io/subly-legal/support.html">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: hsl(0 0% 100%); --fg: hsl(0 0% 3.9%); --muted: hsl(0 0% 45.1%);
+      --card: hsl(0 0% 100%); --border: hsl(0 0% 89.8%); --accent: hsl(0 0% 9%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: hsl(0 0% 3.9%); --fg: hsl(0 0% 98%); --muted: hsl(0 0% 63.9%);
+              --card: hsl(0 0% 7%); --border: hsl(0 0% 14.9%); --accent: hsl(0 0% 98%); }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg); color: var(--fg); line-height: 1.6;
+    }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 48px 24px 96px; }
+    .back { display: inline-block; margin-bottom: 24px; font-size: 14px; color: var(--muted); text-decoration: none; }
+    h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px; }
+    h2 { font-size: 20px; font-weight: 700; margin: 36px 0 12px; }
+    h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+    p { font-size: 15px; margin: 0 0 16px; }
+    a { color: var(--accent); }
+    .faq { padding: 16px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; }
+    .faq h3 { margin: 0 0 6px; }
+    .faq p { margin: 0; color: var(--muted); font-size: 14px; }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/subly-legal/">← Subly</a>
+    <h1>Support</h1>
+
+    <p>Need help with Subly? Email <a href="mailto:hello@subly.app">hello@subly.app</a> — we typically reply within 1–2 business days.</p>
+
+    <h2>Common questions</h2>
+
+    <div class="faq">
+      <h3>How do I cancel my Subly Pro subscription?</h3>
+      <p>iOS Settings → your name at the top → Subscriptions → Subly → Cancel. Apple processes the cancellation. Subly cannot cancel it on our side.</p>
+    </div>
+
+    <div class="faq">
+      <h3>How do I export my data?</h3>
+      <p>Open Subly → Settings → Data → Export as JSON. The file lands in your Files app and you can copy it anywhere.</p>
+    </div>
+
+    <div class="faq">
+      <h3>How do I delete all my subscriptions?</h3>
+      <p>Long-press a row → Delete to remove one at a time. To wipe everything at once, delete and reinstall the app — SwiftData clears with the bundle. If iCloud sync is on, also clear it via iOS Settings → your name → iCloud → Manage Storage → Subly.</p>
+    </div>
+
+    <div class="faq">
+      <h3>The bank-statement scan returned the wrong amount.</h3>
+      <p>OCR isn't perfect, especially with handwritten or low-resolution images. Tap the row in the Review screen to edit before saving. The image you uploaded is already discarded; we can't re-read it.</p>
+    </div>
+
+    <div class="faq">
+      <h3>My currency isn't converting to my preferred display currency.</h3>
+      <p>Subly's FX cache covers ~166 currencies. If yours isn't converting, force-quit the app and reopen — the cache may still be warming. If the issue persists for &gt;1 hour, email us with your preferred currency code so we can verify it's in the live feed.</p>
+    </div>
+
+    <div class="faq">
+      <h3>I want to delete my data from your servers.</h3>
+      <p>We don't have a copy of your subscription list — it lives on your iPhone and (if you opted in) in your private iCloud container, neither of which we can access. Bank-statement images are discarded after a single OCR read; nothing persists. The only data we hold is anonymous request logs (timestamp, status code, latency), purged after 30 days.</p>
+    </div>
+
+    <div class="faq">
+      <h3>Subly is showing my subscription twice.</h3>
+      <p>This happens occasionally when the same merchant appears in your bank statement under slightly different names ("AMAZON*MARKETPLACE" vs "AMAZON.COM"). Long-press the duplicate → Delete. We're working on better local de-duplication.</p>
+    </div>
+
+    <div class="faq">
+      <h3>Notifications aren't firing for my renewals.</h3>
+      <p>iOS Settings → Notifications → Subly → make sure they're allowed. Inside Subly, Settings → Reminders → tap "Test a reminder" — you should get one in 5 seconds. If not, the system permission was likely declined; iOS won't allow Subly to ask again until you toggle it manually.</p>
+    </div>
+
+    <h2>Bug reports + feature requests</h2>
+    <p>Email <a href="mailto:hello@subly.app">hello@subly.app</a> with: your iOS version, Subly build number (Settings → tap the version 5x), and a description of the issue. Screenshots help.</p>
+
+    <footer>
+      <p>© 2026 Subly · <a href="/subly-legal/">Home</a> · <a href="/subly-legal/privacy.html">Privacy</a> · <a href="/subly-legal/terms.html">Terms</a></p>
+    </footer>
+  </div>
+</body>
+</html>
